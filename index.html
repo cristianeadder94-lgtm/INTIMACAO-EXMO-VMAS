@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14274a">
+<meta name="description" content="Intimação Festiva — Dr. Valnei Mota">
+<meta property="og:title" content="Intimação Festiva — Dr. Valnei Mota">
+<meta property="og:description" content="Manifeste-se Vossa Excelência no prazo assinalado. ☕⚖️🎂">
+<title>Intimação Festiva — Valnei Mota</title>
+<style>
+  :root{
+    --navy:#14274a;
+    --navy2:#214782;
+    --gold:#b78a2e;
+    --cream:#f7f2e8;
+    --paper:#fffdf8;
+    --ink:#12213d;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--cream)}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#efe4cf 0%,#f7f2e8 100%);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    padding:12px 10px 28px;
+  }
+  .sheet{
+    max-width:760px;
+    margin:0 auto;
+    background:var(--paper);
+    border:3px solid var(--gold);
+    outline:4px double var(--navy);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 18px 44px rgba(20,39,74,.16);
+  }
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;
+    text-align:center;
+    padding:20px 16px 16px;
+    border-bottom:3px solid var(--gold);
+  }
+  .crest{font-size:38px;margin-bottom:4px}
+  h1{
+    margin:2px 0 0;
+    font-size:clamp(36px,9vw,58px);
+    line-height:1;
+    letter-spacing:.04em;
+  }
+  .subtitle{
+    margin:8px auto 0;
+    font-size:clamp(14px,3.7vw,22px);
+    font-weight:700;
+    letter-spacing:.05em;
+    max-width:95%;
+  }
+  .ornament{color:#f3d48e;font-size:18px;margin-top:8px}
+  .content{padding:20px 16px 26px}
+  p{font-size:18px;line-height:1.55;margin:12px 0}
+  .salute{font-style:italic;font-weight:700;color:var(--navy);margin-top:0}
+  .name{
+    text-align:center;
+    font-size:clamp(25px,6vw,32px);
+    font-weight:700;
+    color:var(--navy);
+    background:#f5ecda;
+    border:1px solid #e2c789;
+    border-radius:12px;
+    padding:12px;
+    margin:8px 0 16px;
+  }
+  .emph,.deadline{font-weight:700;color:var(--navy)}
+  .deadline{
+    text-decoration:underline;
+    text-decoration-color:var(--gold);
+    text-underline-offset:3px;
+  }
+  .date-banner{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin:18px 0;
+  }
+  .date-top-card{
+    background:#fff8ea;
+    border:2px solid #d7b464;
+    border-radius:14px;
+    padding:14px 12px;
+    text-align:center;
+    color:var(--navy);
+    font-size:clamp(18px,4.8vw,24px);
+    font-weight:700;
+  }
+  .section-title{
+    margin:20px auto 12px;
+    max-width:460px;
+    background:var(--navy);
+    color:#fff;
+    text-align:center;
+    padding:10px 16px;
+    font-style:italic;
+    font-weight:700;
+    font-size:19px;
+    border-left:5px solid var(--gold);
+    border-right:5px solid var(--gold);
+    border-radius:10px;
+  }
+  ol{padding-left:25px;margin:10px 0 18px}
+  li{
+    font-size:17px;
+    line-height:1.45;
+    padding:7px 0;
+    border-bottom:1px dashed rgba(183,138,46,.65);
+  }
+  .step-title{
+    text-align:center;
+    font-size:19px;
+    font-weight:700;
+    color:var(--navy);
+    margin:20px 0 12px;
+  }
+  .chooser{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    margin:8px 0 8px;
+  }
+  .option{position:relative;display:block;cursor:pointer}
+  .option input{position:absolute;opacity:0;pointer-events:none}
+  .option-card{
+    min-height:92px;
+    border:2px solid var(--navy);
+    background:#fff;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:14px;
+    padding:16px;
+    transition:.18s ease;
+    box-shadow:0 8px 18px rgba(20,39,74,.08);
+  }
+  .box{
+    width:36px;height:36px;
+    border:3px solid var(--navy);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;line-height:1;background:#fff;flex:0 0 auto;
+  }
+  .option-text{display:flex;flex-direction:column;color:var(--navy)}
+  .option-date{font-size:29px;font-weight:700;line-height:1}
+  .option-time{font-size:17px;margin-top:5px;font-style:italic}
+  .option input:checked + .option-card{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;
+    border-color:var(--gold);
+    box-shadow:inset 0 0 0 2px var(--gold),0 10px 22px rgba(20,39,74,.18);
+  }
+  .option input:checked + .option-card .option-text,
+  .option input:checked + .option-card .option-date,
+  .option input:checked + .option-card .option-time{color:#fff}
+  .option input:checked + .option-card .box{
+    border-color:#fff;background:#fff;color:var(--navy)
+  }
+  .option input:checked + .option-card .box::after{content:"✓";font-weight:800}
+
+  .status{
+    text-align:center;
+    min-height:52px;
+    font-size:18px;
+    font-weight:700;
+    color:var(--navy);
+    margin:14px 0 6px;
+    background:#f5ecda;
+    border:1px solid #e2c789;
+    border-radius:12px;
+    padding:12px;
+  }
+  .flash-panel{
+    display:none;
+    margin:14px auto 8px;
+    padding:17px 14px;
+    background:linear-gradient(135deg,#0f315d 0%,#204b8d 100%);
+    color:#fff;
+    border:2px solid var(--gold);
+    text-align:center;
+    line-height:1.45;
+    border-radius:16px;
+    box-shadow:0 12px 28px rgba(20,39,74,.24);
+  }
+  .flash-panel strong{
+    display:block;
+    font-size:24px;
+    letter-spacing:.03em;
+    margin-bottom:7px;
+  }
+  .flash-panel .sub{font-size:16px}
+  .share-wrap{text-align:center;margin:14px 0 8px}
+  .share-button{
+    display:none;
+    width:100%;
+    min-height:62px;
+    border:2px solid var(--gold);
+    border-radius:16px;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:19px;
+    font-weight:700;
+    padding:14px 16px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(20,39,74,.18);
+  }
+  .hint{
+    display:none;
+    margin:10px auto 0;
+    font-size:15px;
+    line-height:1.5;
+    font-style:italic;
+    color:var(--navy);
+  }
+  .closing{
+    text-align:center;
+    font-size:23px;
+    font-style:italic;
+    font-weight:700;
+    color:var(--navy);
+    margin-top:22px;
+  }
+  .footer{
+    text-align:center;
+    margin-top:18px;
+    padding-top:15px;
+    border-top:1px dashed var(--gold);
+  }
+  .signature{
+    font-family:"Segoe Script","Brush Script MT",cursive;
+    font-size:40px;
+    color:var(--navy);
+    margin:4px 0;
+  }
+  .decor-row{
+    display:flex;justify-content:space-between;align-items:end;
+    margin-top:8px;font-size:42px
+  }
+  .ribbon{
+    background:var(--navy);
+    color:#fff;
+    text-align:center;
+    padding:10px 12px;
+    margin-top:16px;
+    border-top:2px solid var(--gold);
+    border-bottom:2px solid var(--gold);
+    font-style:italic;
+    font-size:15px;
+    border-radius:10px;
+  }
+  @media(min-width:700px){
+    body{padding:22px 16px 34px}
+    .content{padding:24px 26px 28px}
+    .date-banner{grid-template-columns:1fr 1fr}
+    .chooser{grid-template-columns:1fr 1fr}
+    .option-card{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<section class="sheet" aria-label="Intimação Festiva para Dr. Valnei Mota">
+  <div class="hero">
+    <div class="crest" aria-hidden="true">⚖️</div>
+    <h1>INTIMAÇÃO</h1>
+    <div class="subtitle">PARA FINS DE CONFRATERNIZAÇÃO 🎂☕️</div>
+    <div class="ornament" aria-hidden="true">— ✦ —</div>
+  </div>
+
+  <div class="content">
+    <p class="salute">Excelentíssimo Senhor Juiz Auxiliar,</p>
+    <div class="name">Dr. Valnei Mota</div>
+
+    <p>
+      Por determinação desta <strong>Assessoria Festiva</strong>, fica Vossa Excelência devidamente
+      <span class="emph">INTIMADO</span> a informar,
+      <span class="deadline">no prazo improrrogável de 24 (vinte e quatro) horas</span>,
+      em qual das datas abaixo pretende comparecer ao local de trabalho:
+    </p>
+
+    <div class="date-banner" aria-hidden="true">
+      <div class="date-top-card">📅 1º de setembro às 9:30hrs</div>
+      <div class="date-top-card">📅 2 de setembro às 9:30hrs</div>
+    </div>
+
+    <p>
+      A diligência mostra-se indispensável para a adequada organização de certos atos administrativos que,
+      por razões de <strong>sigilo funcional</strong>, não podem ser detalhados neste momento. 👀
+    </p>
+
+    <div class="section-title">Esclarece-se, contudo, que:</div>
+
+    <ol type="I">
+      <li>a escolha deverá recair sobre uma das duas datas;</li>
+      <li>respostas como “qualquer dia”, “depois eu vejo” ou “depende da pauta” serão consideradas manifestamente protelatórias;</li>
+      <li>o comparecimento pessoal do intimado é indispensável, vedada a representação por auxiliar, substituto ou preposto;</li>
+      <li>da decisão que indicar a data não caberá recurso, pedido de reconsideração ou embargos de declaração;</li>
+      <li>o motivo da presente diligência permanecerá sob segredo de justiça até ulterior deliberação. 🤫</li>
+      <li>o presente convite deverá ser respondido, sob pena de instauração de processo administrativo disciplinar de natureza meramente festiva, sem prejuízo das providências cabíveis para salvaguarda do café da manhã. ☕⚖️</li>
+    </ol>
+
+    <div class="step-title">1º TOQUE — escolha a data:</div>
+
+    <form id="date-form">
+      <div class="chooser" role="radiogroup" aria-label="Escolha a data da confraternização">
+        <label class="option">
+          <input type="radio" name="data" value="01/09 às 9:30hrs">
+          <span class="option-card">
+            <span class="box" aria-hidden="true"></span>
+            <span class="option-text">
+              <span class="option-date">01/09</span>
+              <span class="option-time">às 9:30hrs</span>
+            </span>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="data" value="02/09 às 9:30hrs">
+          <span class="option-card">
+            <span class="box" aria-hidden="true"></span>
+            <span class="option-text">
+              <span class="option-date">02/09</span>
+              <span class="option-time">às 9:30hrs</span>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div id="status" class="status" aria-live="polite">
+        Selecione uma das datas acima.
+      </div>
+
+      <div id="flash-panel" class="flash-panel" aria-live="polite">
+        <strong>1º TOQUE REGISTRADO ⚖️</strong>
+        <div class="sub">Agora faça o segundo toque para dar ciência à Assessoria.</div>
+      </div>
+
+      <div class="share-wrap">
+        <button id="share" class="share-button" type="button">
+          📲 2º TOQUE — ABRIR WHATSAPP E DAR CIÊNCIA
+        </button>
+        <div id="hint" class="hint">
+          O WhatsApp abrirá com a manifestação já preenchida. Basta selecionar o grupo da Assessoria e tocar em Enviar.
+        </div>
+      </div>
+    </form>
+
+    <div class="closing">Cumpra-se, com prioridade. ⚖️</div>
+
+    <div class="footer">
+      <p>Salvador, data do recebimento desta intimação.</p>
+      <div class="signature">A Assessoria</div>
+      <div class="decor-row" aria-hidden="true"><span>☕️</span><span>🎂</span></div>
+      <div class="ribbon">Unanimemente de acordo e sem possibilidade de voto divergente.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const status = document.getElementById('status');
+  const flash = document.getElementById('flash-panel');
+  const share = document.getElementById('share');
+  const hint = document.getElementById('hint');
+
+  let selected = '';
+
+  function messageFor(value){
+    return '*Manifestação registrada para fins da Intimação Festiva: ' + value +
+      '. A Assessoria já está autorizada a providenciar o café sem necessidade de embargos, recursos ou pedido de vista.*';
+  }
+
+  document.querySelectorAll('input[name="data"]').forEach(input => {
+    input.addEventListener('change', () => {
+      selected = input.value;
+
+      status.innerHTML =
+        '✅ <strong>Data escolhida:</strong> ' + selected +
+        '.<br>Agora faça o <strong>2º toque</strong> abaixo.';
+
+      flash.style.display = 'block';
+      flash.querySelector('.sub').innerHTML =
+        'Data escolhida: <strong>' + selected +
+        '</strong>.<br>Agora dê ciência ao colegiado festivo. ☕⚖️';
+
+      share.style.display = 'block';
+      hint.style.display = 'block';
+
+      setTimeout(() => {
+        share.scrollIntoView({behavior:'smooth', block:'center'});
+      }, 120);
+    });
+  });
+
+  share.addEventListener('click', () => {
+    if(!selected){
+      status.textContent = '⚠️ Primeiro selecione uma das datas.';
+      return;
+    }
+
+    const message = messageFor(selected);
+    const encoded = encodeURIComponent(message);
+    const ua = navigator.userAgent || '';
+    const mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+
+    if(mobile){
+      // O segundo toque é um gesto explícito do usuário, ideal para abrir o app.
+      window.location.href = 'whatsapp://send?text=' + encoded;
+
+      // Fallback caso o deep link não seja atendido.
+      setTimeout(() => {
+        if(!document.hidden){
+          window.location.href = 'https://wa.me/?text=' + encoded;
+        }
+      }, 1200);
+    } else {
+      window.open('https://wa.me/?text=' + encoded, '_blank', 'noopener,noreferrer');
+    }
+  });
+})();
+</script>
+</body>
+</html>
